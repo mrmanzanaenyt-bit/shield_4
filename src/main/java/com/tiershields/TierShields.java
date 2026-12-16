@@ -43,13 +43,13 @@ public class TierShields implements ModInitializer {
     public static final Item DIAMOND_SHIELD   = register("diamond_shield",   DIAMOND_DURABILITY,   p -> p.repairable(Items.DIAMOND));
     public static final Item NETHERITE_SHIELD = register("netherite_shield", NETHERITE_DURABILITY, p -> p.repairable(Items.NETHERITE_INGOT));
 
-    @Override
+        @Override
     public void onInitialize() {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
-            entries.accept(STONE_SHIELD);
-            entries.accept(COPPER_SHIELD);
-            entries.accept(DIAMOND_SHIELD);
-            entries.accept(NETHERITE_SHIELD);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> {
+            output.accept(STONE_SHIELD);
+            output.accept(COPPER_SHIELD);
+            output.accept(DIAMOND_SHIELD);
+            output.accept(NETHERITE_SHIELD);
         });
     }
 
